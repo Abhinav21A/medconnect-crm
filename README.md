@@ -237,17 +237,5 @@ No code change is required — `llm.py` uses the provider/model pair with the un
 
 ---
 
-## Demo Script (10–15 min video)
-
-1. **Open the app** → point out the split view (form on the left, AI Assistant on the right).
-2. **Log an interaction manually** — pick Dr. Priya, add topic tags, tick materials/samples, choose Positive, click *Log Interaction*.
-3. **Show the AI Assistant using each tool** by sending these prompts:
-   - *"Summarize this note: met Dr. Mehta about Insulex, he had concerns about cost."* → **summarize_interaction** (fills the form).
-   - *"What is the sentiment of that conversation?"* → **analyze_sentiment**.
-   - *"Suggest 4 follow-up actions."* → **suggest_follow_up**.
-   - *"Now log this as an interaction for Dr. Arjun Mehta on Jan 20."* → **log_interaction**.
-   - *"Actually change the sentiment to Neutral."* → **edit_interaction** (with `context_interaction_id`).
-4. **Walk through the code**: `agent.py` (the graph + tools), `AiAssistantPanel.jsx` (the SSE consumer), the Redux store.
-5. **Recap** what the assignment asked for and how each requirement is met.
 
 
