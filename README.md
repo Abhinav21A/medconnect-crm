@@ -250,4 +250,4 @@ No code change is required — `llm.py` uses the provider/model pair with the un
 4. **Walk through the code**: `agent.py` (the graph + tools), `AiAssistantPanel.jsx` (the SSE consumer), the Redux store.
 5. **Recap** what the assignment asked for and how each requirement is met.
 
-Enjoy 🎯
+
