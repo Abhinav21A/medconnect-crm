@@ -1,0 +1,79 @@
+{
+  "theme_name": "Life-Sciences Professional (Linear-style)",
+  "emotional_tone": "Calm, professional, precise, trustworthy",
+  "theme_preference": "light",
+  "typography": {
+    "primary_font": "Inter",
+    "font_strategy": "Google Inter is strictly enforced. To avoid the generic 'AI-slop' look, use extreme weight contrast. Headings should be `font-semibold` or `font-medium` with `tracking-tight`. Body text must be `text-sm` and `font-normal` for high density. Never use uppercase for long strings, only for tiny labels (`text-xs font-semibold tracking-widest uppercase text-slate-500`)."
+  },
+  "colors": {
+    "background": {
+      "main": "bg-[#FAFAFA]",
+      "surface": "bg-white",
+      "ai_sidebar": "bg-[#F4F4F5] border-l border-neutral-200"
+    },
+    "text": {
+      "primary": "text-neutral-900",
+      "secondary": "text-neutral-500",
+      "tertiary": "text-neutral-400"
+    },
+    "brand": {
+      "primary": "bg-neutral-900 hover:bg-neutral-800 text-white",
+      "accent": "text-emerald-700 bg-emerald-50",
+      "ai_accent": "text-blue-700 bg-blue-50"
+    },
+    "sentiment": {
+      "positive": "border-emerald-200 bg-emerald-50/50 text-emerald-800",
+      "neutral": "border-neutral-200 bg-neutral-50 text-neutral-800",
+      "negative": "border-rose-200 bg-rose-50/50 text-rose-800"
+    }
+  },
+  "layouts": {
+    "app_shell": "A fixed-height h-screen layout. Top navigation bar (h-14) with border-b. Below it, a flex container splitting the screen.",
+    "split_view": "Main content area on the left (flex-1 or w-[65%]), highly structured and scrollable. AI Assistant sidebar on the right (w-[35%] max-w-md), sticky and independently scrollable with a fixed input area at the bottom.",
+    "form_density": "Use tight bento-style grids for the form. Related fields (Date, Time, Type) sit in a 3-column grid `grid-cols-3 gap-4`. Avoid overly massive padding; use `p-6` for sections."
+  },
+  "component_instructions": {
+    "buttons": "Pill-shaped or rounded-md with sharp, minimal styling. Avoid heavy drop shadows. Use 1px borders for secondary buttons.",
+    "inputs": "Flat, 1px border `border-neutral-200`, `focus:ring-1 focus:ring-neutral-900`. No rounded-full inputs, stick to `rounded-md`.",
+    "voice_node": "A prominent but elegant mic button. When active, it should have a subtle pulsing `ring-2 ring-emerald-500/50` animation. Include a small consent checkbox below it.",
+    "sentiment_picker": "Do not use standard radio buttons. Use custom clickable cards/badges that highlight with semantic colors (Positive/Neutral/Negative) when selected.",
+    "ai_chat": "Chat bubbles should not look like generic iMessage. AI messages: no background, left-aligned, standard text. User messages: soft gray background `bg-neutral-100`, right-aligned. Use markdown rendering for AI responses."
+  },
+  "visual_enhancers": {
+    "borders": "Expose the skeleton. Use `border-neutral-200` liberally to separate logical sections without relying on heavy box-shadows.",
+    "shadows": "Minimal. Use `shadow-sm` for floating menus/dropdowns, flat for everything else.",
+    "icons": "Use `lucide-react`. Maintain consistent stroke-width (1.5) and small sizing (w-4 h-4) for a technical feel."
+  },
+  "accessibility": {
+    "testing_attributes": "CRITICAL: All interactive and key informational elements MUST include a `data-testid` attribute (e.g., `data-testid=\"hcp-name-select\"`, `data-testid=\"log-interaction-btn\"`).",
+    "contrast": "Ensure minimum 4.5:1 ratio. Gray text must be at least `text-neutral-500`."
+  },
+  "media": {
+    "image_urls": {
+      "hcp_avatar": {
+        "url": "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1ODh8MHwxfHNlYXJjaHwxfHxkb2N0b3IlMjBoZWFkc2hvdCUyMHByb2Zlc3Npb25hbCUyMG1lZGljYWx8ZW58MHx8fHwxNzgzNDM0MjYyfDA&ixlib=rb-4.1.0&q=85",
+        "description": "Professional doctor headshot for HCP profile picture or avatar lists",
+        "placement": "Dashboard list or next to the HCP Name dropdown"
+      }
+    }
+  },
+  "instructions_to_main_agent": [
+    "Strictly adhere to the Google Inter font requirement.",
+    "Build a 2-pane layout: Left is the Log Interaction Form, Right is the AI Assistant sidebar.",
+    "Include all required fields from the Naukri assignment PDF: HCP Name, Type, Date, Time, Attendees, Topics, Voice Node with consent, Materials Shared, Sentiment, Key Outcomes, Follow-up Actions.",
+    "Use Shadcn UI components extensively (Form, Select, Popover/Calendar, Command for multi-select, Badge, Button, Textarea, Toast).",
+    "The AI Assistant must be capable of generating Follow-up Actions and summarizing the interaction. Visually distinguish the AI pane with a slightly darker background (e.g., gray-50) and a left border.",
+    "Implement Web Speech API (SpeechRecognition) for the Voice-to-text node. Add a 'Recording...' visual state.",
+    "Ensure 'MedConnect CRM' top navigation exists.",
+    "Do not use generic purple AI gradients. Stick to a calm, clinical, Life-Sciences aesthetic (Grays, Blacks, subtle Emeralds/Blues for states).",
+    "Add `data-testid` to EVERY form field, button, and chat input."
+  ],
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "Do not center-align the app container. Keep text alignment natural (left).",
+    "Create depth through 1px borders and distinct background planes rather than heavy shadows.",
+    "Avoid emoji characters for icons; use Lucide-react exclusively.",
+    "Use sonner for toast notifications on successful save.",
+    "Ensure the UI is dense and highly functional, appropriate for enterprise healthcare field reps."
+  ]
+}
